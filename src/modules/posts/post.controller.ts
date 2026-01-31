@@ -13,7 +13,11 @@ const getPostsController = async (req: Request, res: Response) => {
 
 const createPostController = async (req: Request, res: Response) => {
     try {
-        const result = await postService.createPostService(req.body)
+        const user = (req as any).user;
+        if (!user) {
+            return res.status(401).json({ error: 'Unauthorized' })
+        }
+        const result = await postService.createPostService(req.body, user.id as string)
         res.status(201).json(result)
     } catch (error: any) {
         res.status(500).json({ error: 'Internal Server Error', details: error.message })
