@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -40,7 +39,8 @@ model Comments {
   postId String
   post   Posts  @relation(fields: [postId], references: [id])
 
-  parentID String?
+  parentID   String?
+  commentsId String?
 }
 
 enum PostStatus {

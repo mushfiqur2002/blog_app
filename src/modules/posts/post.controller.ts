@@ -4,7 +4,8 @@ import { postService } from "./post.service";
 
 const getPostsController = async (req: Request, res: Response) => {
     try {
-        const result = await postService.getPostsService();
+        const { search } = req.query
+        const result = await postService.getPostsService(search as string | undefined);
         res.json(result);
     } catch (error: any) {
         res.status(500).json({ error: 'Internal Server Error', details: error.message })
